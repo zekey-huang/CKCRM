@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, redirect, url_for
 from datetime import datetime
 
 from app.services.data_loader import load_clients, append_new_client
-from app.services.transformers import group_clients_by_stage
+from app.services.transformers import group_clients_by_stage, STAGES
 from app.services.sort_utils import sort_clients
 
 views = Blueprint('views', __name__)
@@ -65,7 +65,8 @@ def dashboard():
             grouped_clients=grouped_clients,
             sort_by=sort_by,
             order=order,
-            group_by_stage=True
+            group_by_stage=True,
+            stages=STAGES
         )
 
     # Otherwise, sort flat list
@@ -77,5 +78,6 @@ def dashboard():
         clients=clients,
         sort_by=sort_by,
         order=order,
-        group_by_stage=False
+        group_by_stage=False,
+        stages=STAGES
     )

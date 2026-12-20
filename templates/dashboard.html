@@ -146,12 +146,9 @@
         <input type="text" name="car_model" placeholder="Car Model" required>
         <input type="text" name="service" placeholder="Service" required>
         <select name="stage" required>
-            <option value="New Lead">New Lead</option>
-            <option value="Contacted">Contacted</option>
-            <option value="Booked">Booked</option>
-            <option value="Closed">Closed</option>
-            <option value="Ghosted">Ghosted</option>
-            <option value="Followed Up">Followed Up</option>
+            {% for stage in stages %}
+            <option value="{{ stage }}">{{ stage }}</option>
+            {% endfor %}
         </select>
         <button type="submit" class="refresh-btn">Add Client</button>
     </form>
@@ -164,7 +161,8 @@
         </div>
     </div>
 
-    {% from "components/table_header.html" import sort_link %}
+    {# `with context` lets the macro see sort_by, order and group_by_stage #}
+    {% from "components/table_header.html" import sort_link with context %}
 
     {% if group_by_stage %}
         {% include "components/grouped_table.html" %}
