@@ -1,5 +1,6 @@
 from datetime import datetime
 
+
 def sort_clients(clients, sort_key, order="asc"):
     reverse = (order == "desc")
 
@@ -11,10 +12,9 @@ def sort_clients(clients, sort_key, order="asc"):
 
         # Special case for date sorting
         if sort_key == "submitted_at":
-            from datetime import datetime
             try:
                 return datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
-            except:
+            except (ValueError, TypeError):
                 return datetime.min
 
         # Normalize everything else to lowercase string
